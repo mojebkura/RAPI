@@ -13,7 +13,7 @@
 
             </div>
         </div>
-
+    <h1>Добавление поста</h1>
         <form id="studentForm" class="mt-3">
             <div class="mb-3">
                 <label class="form-label">Имя</label>
@@ -30,8 +30,27 @@
             <div class="mb-3">
                 <label class="form-label">Почта</label>
                 <input type="email" class="form-control" id="email" required>
+                <button type="submit" class="btn btn-primary" onclick="getStudents()">Добавить студента</button>
             </div>
-            <button type="submit" class="btn btn-primary">Добавить студента</button>
+            <h1>Редактирование поста</h1>
+        <form id="studentForm" class="mt-3">
+            <div class="mb-3">
+                <label class="form-label">Имя</label>
+                <input type="text" class="form-control" id="name-edit" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Фамилия</label>
+                <input type="text" class="form-control" id="surname-edit" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Группа</label>
+                <input type="text" class="form-control" id="groups-edit" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Почта</label>
+                <input type="email" class="form-control" id="email-edit" required>
+            </div>
+            <button type="submit" class="btn btn-primary" onclick="getStudents()">Редактировать студента</button>
         </form>
     </div>
     
