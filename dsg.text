@@ -1,0 +1,7 @@
+        `
+            <div class="border-bottom mb-2 pb-2">
+                <h5>${student.name} ${student.surname}</h5>
+                <p>Группа: ${student.groups}<br>
+                Email: ${student.email}</p>
+            </div>
+        `;

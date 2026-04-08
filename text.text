@@ -1,0 +1,37 @@
+// Загрузка студентов
+async function getStudents() {
+    let res = await fetch('http://api/students/');
+    let students = await res.json();
+    
+    let container = document.querySelector('.card-body');
+    container.innerHTML = '';
+    
+    students.forEach(s => {
+        container.innerHTML += `
+            <div class="border-bottom mb-2 pb-2">
+                <h5>${s.name} ${s.surname}</h5>
+                <p>Группа: ${s.groups}<br>Email: ${s.email}</p>
+            </div>
+        `;
+    });
+}
+
+// Добавление студента
+async function AddStudents(e) {
+    e.preventDefault();
+    
+    let form = new FormData();
+    form.append('name', document.getElementById('name').value);
+    form.append('surname', document.getElementById('surname').value);
+    form.append('groups', document.getElementById('groups').value);
+    form.append('email', document.getElementById('email').value);
+    
+    await fetch('http://api/students/', { method: 'POST', body: form });
+    
+    document.getElementById('studentForm').reset();
+    await getStudents();
+}
+
+// Запуск
+document.getElementById('studentForm').onsubmit = AddStudents;
+getStudents();
